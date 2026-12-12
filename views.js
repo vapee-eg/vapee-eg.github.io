@@ -24,7 +24,7 @@
   function text(n) { return n + ' ' + LABEL; }
 
   function paint(el, n) {
-    if (n === null) { el.textContent = ''; el.style.display = 'none'; return; }
+    if (n === null) n = 0;
     el.style.display = '';
     el.textContent = text(n);
   }
