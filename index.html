@@ -14,6 +14,25 @@
     <meta name="twitter:title" content="vapee.eg — ديسبوزابل فيب، توصيل لكل مصر" />
     <meta name="twitter:description" content="ديسبوزابل فيب، توصيل لكل مصر. توصيل في خلال ساعتين داخل القاهرة وشحن لباقي المحافظات." />
     <meta name="theme-color" content="#fbfafa" />
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="593d5ebd-e057-4734-8c84-8dd565875d2f" data-auto-track="false"></script>
+    <script>
+      // The shop navigates with #/... routes, so send one pageview per route ourselves.
+      (function () {
+        function send() {
+          try {
+            if (!window.umami || !window.umami.track) return;
+            window.umami.track(function (props) {
+              return Object.assign({}, props, {
+                url: location.pathname + location.hash,
+                title: document.title
+              });
+            });
+          } catch (e) {}
+        }
+        window.addEventListener('load', function () { setTimeout(send, 400); });
+        window.addEventListener('hashchange', send);
+      })();
+    </script>
     <script type="module" crossorigin src="/assets/index-C7HiVmI8.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CmQuvqrJ.css">
   </head>
