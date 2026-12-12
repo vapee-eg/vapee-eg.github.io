@@ -56,14 +56,21 @@
     if (!h1) return;
     var name = h1.textContent;
     var k = 'vapee-view-' + keyOf(name);
-    try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
-    hit(name).then(function (n) {
+    var seen = false;
+    try { seen = !!sessionStorage.getItem(k); } catch (e) {}
+    var p;
+    if (seen) {
+      p = get(name);
+    } else {
+      try { sessionStorage.setItem(k, '1'); } catch (e) {}
+      p = hit(name);
+    }
+    p.then(function (n) {
       var slot = document.querySelector('.vp-views-device');
       if (!slot) {
         slot = document.createElement('p');
         slot.className = 'vp-views vp-views-device';
-        var anchor = h1.parentNode ? h1 : null;
-        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(slot, anchor.nextSibling);
+        if (h1.parentNode) h1.parentNode.insertBefore(slot, h1.nextSibling);
       }
       paint(slot, n);
     });
