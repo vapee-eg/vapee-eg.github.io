@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vapee-eg.netlify.app/sitemap.xml
+Sitemap: https://vapee-eg.github.io/sitemap.xml
