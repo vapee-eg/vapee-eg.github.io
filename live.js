@@ -3,7 +3,7 @@
    while a product page is open; the counter counts heartbeats seen in the last 75s,
    so the number falls back to 0 about a minute after the last person leaves. */
 (function () {
-  var API = 'https://cbbxzletvcrxrgdmrmt.supabase.co/rest/v1/rpc';
+  var API = 'https://cbbxzletvcrxrgddmrmt.supabase.co/rest/v1/rpc';
   var KEY = 'sb_publishable_YkK2Tt1viarctAgfbJw5ew_qpDVdFCt';
   var HEARTBEAT_MS = 25000;
   var POLL_MS = 20000;
