@@ -105,6 +105,8 @@
   function run() {
     setTimeout(function () { heartbeat(); poll(); }, 900);
     setTimeout(function () { heartbeat(); poll(); }, 2600);
+    setTimeout(function () { heartbeat(); poll(); }, 5000);
+    setTimeout(function () { heartbeat(); poll(); }, 9000);
   }
 
   window.addEventListener('load', run);
