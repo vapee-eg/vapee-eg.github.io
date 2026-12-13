@@ -55,14 +55,14 @@
     var h1 = document.querySelector('h1');
     if (!h1) return;
     var name = h1.textContent;
-    var k = 'vapee-view-' + keyOf(name);
+    var k = 'vapee-viewed-' + keyOf(name);
     var seen = false;
-    try { seen = !!sessionStorage.getItem(k); } catch (e) {}
+    try { seen = !!localStorage.getItem(k); } catch (e) {}
     var p;
     if (seen) {
       p = get(name);
     } else {
-      try { sessionStorage.setItem(k, '1'); } catch (e) {}
+      try { localStorage.setItem(k, '1'); } catch (e) {}
       p = hit(name);
     }
     p.then(function (n) {
