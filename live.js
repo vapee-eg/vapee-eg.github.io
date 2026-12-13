@@ -95,15 +95,15 @@
   var lastBeat = 0;
   function onDevicePage() {
     var hash = (location.hash || '').replace(/^#/, '');
-    return hash.indexOf('/device/') === 0 && !!deviceHeading();
+    var path = location.pathname || '';
+    var routed = hash.indexOf('/device/') === 0 || /^\/device\/[^/]+\/?$/.test(path);
+    return routed && !!deviceHeading();
   }
   function heartbeat() {
-    window.__liveBeatCalls = (window.__liveBeatCalls || 0) + 1;
     if (!onDevicePage()) return;
     var now = Date.now();
     if (now - lastBeat < 18000) return;
     lastBeat = now;
-    window.__liveSent = (window.__liveSent || 0) + 1;
     call('heartbeat', { p_product: keyOf(deviceHeading().textContent), p_session: session() });
   }
 
