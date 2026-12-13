@@ -59,8 +59,11 @@
     }
   }
 
+  function deviceHeading() {
+    return document.querySelector('.vp-detail-info h1') || document.querySelector('.vp-detail h1');
+  }
   function deviceName() {
-    var h1 = document.querySelector('h1');
+    var h1 = deviceHeading();
     return h1 ? h1.textContent : null;
   }
 
@@ -69,7 +72,7 @@
     if (!name) return;
     var slot = document.querySelector('.vp-online-device');
     if (!slot) {
-      var h1 = document.querySelector('h1');
+      var h1 = deviceHeading();
       if (!h1 || !h1.parentNode) return;
       slot = document.createElement('p');
       slot.className = 'vp-online vp-online-device';
@@ -92,14 +95,14 @@
   var lastBeat = 0;
   function onDevicePage() {
     var hash = (location.hash || '').replace(/^#/, '');
-    return hash.indexOf('/device/') === 0 && !!document.querySelector('h1');
+    return hash.indexOf('/device/') === 0 && !!deviceHeading();
   }
   function heartbeat() {
     if (!onDevicePage()) return;
     var now = Date.now();
     if (now - lastBeat < 18000) return;
     lastBeat = now;
-    call('heartbeat', { p_product: keyOf(document.querySelector('h1').textContent), p_session: session() });
+    call('heartbeat', { p_product: keyOf(deviceHeading().textContent), p_session: session() });
   }
 
   function run() {
