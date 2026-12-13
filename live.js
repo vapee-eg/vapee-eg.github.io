@@ -89,28 +89,25 @@
     });
   }
 
-  var beatTimer = null;
-  function heartbeat() {
-    var name = deviceName();
+  var lastBeat = 0;
+  function onDevicePage() {
     var hash = (location.hash || '').replace(/^#/, '');
-    if (!name || hash.indexOf('/device/') !== 0) {
-      if (beatTimer) { clearInterval(beatTimer); beatTimer = null; }
-      return;
-    }
-    call('heartbeat', { p_product: keyOf(name), p_session: session() });
-    if (!beatTimer) beatTimer = setInterval(function () {
-      var h = (location.hash || '').replace(/^#/, '');
-      var n = deviceName();
-      if (h.indexOf('/device/') !== 0 || !n) { clearInterval(beatTimer); beatTimer = null; return; }
-      call('heartbeat', { p_product: keyOf(n), p_session: session() });
-    }, HEARTBEAT_MS);
+    return hash.indexOf('/device/') === 0 && !!document.querySelector('h1');
+  }
+  function heartbeat() {
+    if (!onDevicePage()) return;
+    var now = Date.now();
+    if (now - lastBeat < 18000) return;
+    lastBeat = now;
+    call('heartbeat', { p_product: keyOf(document.querySelector('h1').textContent), p_session: session() });
   }
 
   function run() {
-    setTimeout(function () { heartbeat(); poll(); }, 700);
+    setTimeout(function () { heartbeat(); poll(); }, 900);
+    setTimeout(function () { heartbeat(); poll(); }, 2600);
   }
 
   window.addEventListener('load', run);
   window.addEventListener('hashchange', run);
-  setInterval(poll, POLL_MS);
+  setInterval(function () { heartbeat(); poll(); }, POLL_MS);
 })();
