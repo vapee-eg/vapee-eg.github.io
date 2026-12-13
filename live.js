@@ -98,10 +98,12 @@
     return hash.indexOf('/device/') === 0 && !!deviceHeading();
   }
   function heartbeat() {
+    window.__liveBeatCalls = (window.__liveBeatCalls || 0) + 1;
     if (!onDevicePage()) return;
     var now = Date.now();
     if (now - lastBeat < 18000) return;
     lastBeat = now;
+    window.__liveSent = (window.__liveSent || 0) + 1;
     call('heartbeat', { p_product: keyOf(deviceHeading().textContent), p_session: session() });
   }
 
